@@ -5,10 +5,7 @@ const AuthContext = createContext(null);
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
-// Configure axios defaults
-axios.defaults.withCredentials = true;
-
-// Add request interceptor for auth token
+// Add request interceptor for auth token (using Authorization header instead of cookies for cross-origin)
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token');
   if (token) {

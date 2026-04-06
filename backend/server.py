@@ -392,12 +392,13 @@ async def root():
     return {"message": "Panshi Restaurant API", "status": "healthy"}
 
 # Include the router
+# Include the router
 app.include_router(api_router)
 
-# CORS
+# CORS - Allow all origins for public API access (using Authorization header, not cookies)
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
